@@ -1,3 +1,18 @@
+# EFFECTIVE-POLICY NOTE — read before editing this file.
+# Cloudflare's managed "Block AI training crawlers" feature injects an extra
+# blocking section ABOVE everything below at the edge. The file served live at
+# https://hivesuite.app/robots.txt therefore contains BOTH that injected block
+# (Disallow for GPTBot/ClaudeBot/CCBot/etc., Content-Signal: ai-train=no) AND
+# the explicit allow-list below. Robots.txt handling of two equally specific
+# conflicting groups is implementation-defined: some crawlers merge rules,
+# some take the most restrictive group, some the first match — so AI-crawler
+# treatment is currently crawler-dependent, not a single stated policy.
+#
+# To make one policy authoritative, pick exactly one of:
+#   1. Keep the Cloudflare feature (Security -> Bots -> Block AI bots) and
+#      DELETE the per-bot AI allow-list below, or
+#   2. Disable the Cloudflare feature and keep the allow-list below as-is.
+#
 # HiveSuite — https://hivesuite.app/
 # We want every crawler that respects robots.txt to index the public app.
 # HiveSuite is a Hive-blockchain social client; all content rendered here is
